@@ -89,7 +89,7 @@ export default function OrderDetailsTable({
                     Product Name
                   </th>
                   <th className="py-3 px-4 sm:py-4 sm:px-6 text-foreground font-semibold text-sm">
-                    Location
+                    Delivery Details
                   </th>
                   <th className="py-3 px-4 sm:py-4 sm:px-6 text-foreground font-semibold text-sm">
                     Date - Time
@@ -116,7 +116,12 @@ export default function OrderDetailsTable({
                       {order.product_name}
                     </td>
                     <td className="py-3 px-4 sm:py-4 sm:px-6 text-gray-600">
-                      {order.delivery_area}
+                      <div className="flex flex-col gap-0.5">
+                        <span className="font-medium text-gray-700 text-sm">{order.delivery_full_address}</span>
+                        <span className="text-xs text-gray-500">Area: {order.delivery_area}</span>
+                        <span className="text-xs text-gray-500">Postal: {order.delivery_postal_code}</span>
+                        <span className="text-xs text-gray-500">Phone: {order.delivery_phone}</span>
+                      </div>
                     </td>
                     <td className="py-3 px-4 sm:py-4 sm:px-6 text-gray-600">
                       {formatDateTime(order.created_at)}
