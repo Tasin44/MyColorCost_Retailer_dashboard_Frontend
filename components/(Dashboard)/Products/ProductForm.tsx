@@ -50,7 +50,6 @@ export default function ProductForm({
       title: initialData?.title || "",
       desc: initialData?.description || "",
       price: initialData?.price || 0,
-      vat: initialData?.vat ?? 0,
       // stock: initialData?.stock?.toString() || "",
       availableProduct: initialData?.availableProduct || 0,
       image: undefined,
@@ -90,7 +89,6 @@ export default function ProductForm({
         name: data.title,
         description: data.desc || "",
         market_price: data.price.toString(),
-        vat: data.vat.toString(),
         quantity: data.availableProduct,
         image: data.image as File | undefined,
       };
@@ -282,7 +280,10 @@ export default function ProductForm({
                   {/* Price */}
                   <div className="space-y-2">
                     <label className="text-sm font-semibold text-gray-700">
-                      Price
+                      Price{" "}
+                      <span className="font-normal text-gray-500">
+                        (price including VAT)
+                      </span>
                     </label>
                     <div className="relative group">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold group-focus-within:text-primary transition-colors">
@@ -299,31 +300,6 @@ export default function ProductForm({
                     {errors.price && (
                       <p className="text-red-500 text-sm">
                         {errors.price.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* VAT */}
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">
-                      VAT (£)(Optional)
-                    </label>
-                    <div className="relative group">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold group-focus-within:text-primary transition-colors">
-                        £
-                      </span>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        {...register("vat")}
-                        className="w-full pl-8 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all placeholder:text-gray-400 font-medium"
-                        placeholder="0.00"
-                      />
-                    </div>
-                    {errors.vat && (
-                      <p className="text-red-500 text-sm">
-                        {errors.vat.message}
                       </p>
                     )}
                   </div>

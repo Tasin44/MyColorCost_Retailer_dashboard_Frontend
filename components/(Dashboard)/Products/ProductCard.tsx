@@ -123,17 +123,9 @@ export default function ProductCard({
                   {product.price.toFixed(2)}
                 </span>
               )}
-            {product.vat !== undefined && product.vat > 0 && (
-              <span className="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-0.5 rounded-full">
-                +{product.currency}
-                {product.vat.toFixed(2)} VAT
-              </span>
-            )}
-            {product.vat === 0 && (
-              <span className="text-xs text-gray-400 font-medium bg-gray-100 px-2 py-0.5 rounded-full">
-                No VAT
-              </span>
-            )}
+            <span className="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-0.5 rounded-full">
+              (price including VAT)
+            </span>
           </div>
           <div className="flex items-center gap-1">
             <div className="flex text-orange-400">

@@ -731,10 +731,7 @@ export default function ProductsPage() {
                             </p>
                           )}
                         <p className="text-xs text-muted-foreground">
-                          VAT:{" "}
-                          {product.vat !== undefined
-                            ? formatMoney(product, product.vat)
-                            : "N/A"}
+                          (price including VAT)
                         </p>
                       </div>
                     </TableCell>

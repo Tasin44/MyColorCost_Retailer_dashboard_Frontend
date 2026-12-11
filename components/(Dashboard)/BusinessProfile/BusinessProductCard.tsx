@@ -96,9 +96,7 @@ export default function BusinessProductCard({
               variant="outline"
               className="border-slate-200 text-slate-600"
             >
-              {product.vat > 0
-                ? `VAT ${product.currency}${product.vat.toFixed(2)}`
-                : "No VAT"}
+              (price including VAT)
             </Badge>
           </div>
 
